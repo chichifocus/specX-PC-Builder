@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Database and user data
+*.db
+*.sqlite
+*.sqlite3
+.specx-auth/
+
+# Node
+node_modules/
+.svelte-kit/
+build/
+.output/
+
+# OS / IDE
+.DS_Store
+.vscode/
+!frontend/.env.example
+!frontend/.env.example

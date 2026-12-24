@@ -1,0 +1,1563 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   SPECX GLOBAL FOUNDATION
+========================================= */
+
+:root,
+html[data-specx-theme='light'] {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color-scheme: light;
+
+  --sx-bg: #e9eef4;
+  --sx-surface: #ffffff;
+  --sx-surface-2: #f1f5f9;
+  --sx-text: #12263a;
+  --sx-muted: #637488;
+  --sx-border: #d0dce7;
+  --sx-accent: #086a79;
+  --sx-accent-text: #ffffff;
+  --sx-hero: #dce7f0;
+
+  --sx-hover-shadow:
+    0 18px 42px rgba(14, 35, 65, 0.15);
+
+  --sx-hover-glow:
+    rgba(8, 106, 121, 0.15);
+}
+
+html[data-specx-theme='dark'] {
+  color-scheme: dark;
+
+  --sx-bg: #08101e;
+  --sx-surface: #111e31;
+  --sx-surface-2: #18273d;
+  --sx-text: #ebf1f8;
+  --sx-muted: #a3b2c6;
+  --sx-border: #2e415c;
+  --sx-accent: #76d5d7;
+  --sx-accent-text: #071923;
+  --sx-hero: #101d32;
+
+  --sx-hover-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.34);
+
+  --sx-hover-glow:
+    rgba(118, 213, 215, 0.16);
+}
+
+/* =========================================
+   GLOBAL BASE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--sx-bg);
+  color: var(--sx-text);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #72c6c65a;
+}
+
+.site-main {
+  min-height: 55vh;
+}
+
+.container {
+  width: min(1240px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-size: 11px;
+  color: var(--sx-accent);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sx-title {
+  font: 800 clamp(34px, 5vw, 64px)/1.1
+    'Oxanium', sans-serif;
+  letter-spacing: -1.5px;
+  margin: 0 0 18px;
+}
+
+.sx-lead {
+  line-height: 1.85;
+  color: var(--sx-muted);
+  max-width: 650px;
+}
+
+.sx-card {
+  border: 1px solid var(--sx-border);
+  background: var(--sx-surface);
+  border-radius: 18px;
+}
+
+.sx-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 10px;
+
+  background: var(--sx-accent);
+  color: var(--sx-accent-text);
+  border: 1px solid var(--sx-accent);
+
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sx-btn:disabled {
+  opacity: 0.5;
+}
+
+.sx-btn-outline {
+  background: transparent;
+  color: var(--sx-text);
+  border-color: var(--sx-border);
+}
+
+.sx-input {
+  background: var(--sx-surface-2);
+  border: 1px solid var(--sx-border);
+  border-radius: 9px;
+  color: var(--sx-text);
+  padding: 13px 14px;
+  width: 100%;
+  outline: none;
+}
+
+.sx-input:focus {
+  border-color: var(--sx-accent);
+  box-shadow: 0 0 0 3px #67c9cc22;
+}
+
+.sx-muted {
+  color: var(--sx-muted);
+}
+
+.sx-error {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #c9596c88;
+  background: #d44d5c1a;
+  color: #e68a99;
+  margin-bottom: 18px;
+}
+
+.sx-success {
+  padding: 14px;
+  border-radius: 10px;
+  background: #54baa425;
+  color: var(--sx-accent);
+  margin-bottom: 18px;
+}
+
+.sx-pill {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid var(--sx-border);
+  border-radius: 100px;
+  color: var(--sx-muted);
+  font-size: 11px;
+}
+
+.sx-gradient {
+  background: linear-gradient(
+    110deg,
+    var(--sx-accent),
+    #7e9ed1,
+    #ab8ac2
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================
+   SHARED HOVER AND FOCUS
+========================================= */
+
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea
+):focus-visible {
+  outline: 2px solid var(--sx-accent);
+  outline-offset: 3px;
+}
+
+:where(
+  .sx-btn,
+  .sx-btn-outline,
+  .button,
+  .button-dark,
+  .button-light,
+  .button-outline,
+  .primary-button,
+  .secondary-button,
+  .main-button,
+  .outline-button
+) {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    filter 220ms ease;
+}
+
+:where(
+  .sx-btn,
+  .sx-btn-outline,
+  .button,
+  .primary-button,
+  .secondary-button,
+  .main-button,
+  .outline-button
+):hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px var(--sx-hover-glow);
+  filter: brightness(1.08);
+}
+
+.sx-btn-outline:hover:not(:disabled) {
+  border-color: var(--sx-accent);
+  color: var(--sx-accent);
+  background: var(--sx-surface-2);
+}
+
+:where(
+  .sx-input,
+  .account-page input,
+  .catalog-page .search,
+  .community-page .search,
+  .config-page .tools input
+) {
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+:where(
+  .sx-input,
+  .catalog-page .search,
+  .community-page .search
+):hover {
+  border-color: var(--sx-accent);
+}
+
+:where(
+  .catalog-page .search,
+  .community-page .search
+):focus-within {
+  border-color: var(--sx-accent);
+  box-shadow: 0 0 0 3px var(--sx-hover-glow);
+}
+
+/* =========================================
+   NAVBAR HOVER
+   LOGO / LINKS / ACCOUNT / FLAGS / MENU
+========================================= */
+
+.header .logo,
+.header .account,
+.header .desktop a,
+.header .flags button,
+.header .hamburger,
+.header .menu > a,
+.header .menu-heading button,
+.header .themes button,
+.site-header .brand,
+.site-header .account-link,
+.site-header .hamburger,
+.site-header .menu-links a {
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.header .logo:hover,
+.site-header .brand:hover {
+  transform: translateY(-2px);
+}
+
+.header .desktop a:hover,
+.site-header .desktop-nav > a:hover {
+  color: var(--sx-accent);
+}
+
+.header .account:hover,
+.site-header .account-link:hover {
+  color: var(--sx-accent);
+  transform: translateY(-2px);
+}
+
+.header .account-icon {
+  transition: transform 220ms ease;
+}
+
+.header .account:hover .account-icon {
+  transform: scale(1.08);
+}
+
+.header .flags button:hover,
+.site-header .language-switcher button:hover {
+  opacity: 1;
+  background: var(--sx-surface-2);
+  transform: translateY(-2px);
+}
+
+.header .hamburger:hover,
+.site-header .hamburger:hover {
+  border-color: var(--sx-accent);
+  background: var(--sx-surface-2);
+  box-shadow: 0 0 0 3px var(--sx-hover-glow);
+}
+
+.header .hamburger:hover span:first-child {
+  transform: translateX(3px);
+}
+
+.header .hamburger:hover span:last-child {
+  transform: translateX(-3px);
+}
+
+.header .menu > a:hover,
+.site-header .menu-links a:hover {
+  background: var(--sx-surface-2);
+  border-color: var(--sx-accent);
+  transform: translateX(4px);
+}
+
+.header .menu-heading button:hover {
+  color: var(--sx-accent);
+  transform: rotate(90deg);
+}
+
+.header .themes button:hover,
+.site-header .theme-options button:hover {
+  border-color: var(--sx-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px var(--sx-hover-glow);
+}
+
+
+.home .hero-photo,
+.builder-landing .hero-photo,
+.community-page .hero-image {
+  overflow: hidden;
+}
+
+.home .hero-photo img,
+.builder-landing .hero-photo img,
+.community-page .hero-image img {
+  transition:
+    transform 500ms cubic-bezier(.22, 1, .36, 1),
+    filter 500ms ease;
+}
+
+.home .hero-photo:hover img,
+.builder-landing .hero-photo:hover img,
+.community-page .hero-image:hover img {
+  transform: scale(1.045);
+  filter: saturate(1.08);
+}
+
+.home .cards .card,
+.home .step-card,
+.home .featured-part,
+.home .feature-card,
+.home .quick-card {
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+
+.home .cards .card:hover,
+.home .step-card:hover,
+.home .featured-part:hover,
+.home .feature-card:hover,
+.home .quick-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--sx-accent);
+  box-shadow: var(--sx-hover-shadow);
+}
+
+.home .cards .card .glyph,
+.home .cards .card .arrow,
+.home .feature-arrow,
+.home .quick-arrow {
+  transition:
+    transform 250ms ease,
+    color 250ms ease;
+}
+
+.home .cards .card:hover .glyph {
+  transform: translateY(-3px) scale(1.07);
+}
+
+.home .cards .card:hover .arrow,
+.home .feature-card:hover .feature-arrow,
+.home .quick-card:hover .quick-arrow {
+  transform: translate(3px, -3px);
+}
+
+
+.catalog-page .tabs a,
+.catalog-page .category-tabs a {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.catalog-page .tabs a:hover,
+.catalog-page .category-tabs a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 13px var(--sx-hover-glow);
+}
+
+/* BOTH CATALOG CARD STRUCTURES */
+
+.catalog-page .grid .product,
+.catalog-page .product-grid .product-cell {
+  position: relative;
+
+  transition:
+    transform 300ms cubic-bezier(.22, 1, .36, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.catalog-page .grid .product:hover,
+.catalog-page .product-grid .product-cell:hover,
+.catalog-page .grid .product:focus-within,
+.catalog-page .product-grid .product-cell:focus-within {
+  transform: translateY(-8px);
+  border-color: var(--sx-accent);
+  box-shadow: var(--sx-hover-shadow);
+}
+
+
+.catalog-page .grid .product .product-photo img,
+.catalog-page .product-grid .product-cell .product-photo img {
+  object-fit: contain;
+  object-position: center;
+
+  transition:
+    transform 450ms cubic-bezier(.22, 1, .36, 1),
+    filter 450ms ease;
+}
+
+.catalog-page .grid .product:hover .product-photo img,
+.catalog-page .product-grid .product-cell:hover .product-photo img,
+.catalog-page .grid .product:focus-within .product-photo img,
+.catalog-page .product-grid .product-cell:focus-within .product-photo img {
+  transform: scale(1.04) translateY(-3px);
+
+  filter: drop-shadow(
+    0 12px 13px rgba(8, 38, 65, 0.17)
+  );
+}
+
+.catalog-page .grid .product .product-photo,
+.catalog-page .product-grid .product-cell .product-photo {
+  transition: background-color 300ms ease;
+}
+
+.catalog-page .grid .product:hover .product-photo,
+.catalog-page .product-grid .product-cell:hover .product-photo {
+  background: var(--sx-surface-2);
+}
+
+.catalog-page .grid .product .part-content h3,
+.catalog-page .product-grid .product-cell .part-content h3 {
+  transition: color 220ms ease;
+}
+
+.catalog-page .grid .product:hover .part-content h3,
+.catalog-page .product-grid .product-cell:hover .part-content h3 {
+  color: var(--sx-accent);
+}
+
+/* COMPARE BUTTONS */
+
+.catalog-page .grid .product > button,
+.catalog-page .product-grid .product-cell .compare-select,
+.catalog-page .compare-tray button,
+.catalog-page .compare-part button,
+.catalog-page .editor-header > button {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.catalog-page .grid .product > button:hover:not(:disabled),
+.catalog-page .product-grid .product-cell .compare-select:hover:not(:disabled),
+.catalog-page .compare-tray .go:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--sx-accent);
+  color: var(--sx-accent-text);
+  border-color: var(--sx-accent);
+
+  box-shadow: 0 6px 18px var(--sx-hover-glow);
+}
+
+.catalog-page .compare-tray .clear:hover,
+.catalog-page .compare-part button:hover {
+  color: var(--sx-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.catalog-page .editor-header > button:hover {
+  border-color: var(--sx-accent);
+  color: var(--sx-accent);
+  transform: rotate(90deg);
+}
+
+.catalog-page .compare-scroll tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.catalog-page .compare-scroll tbody tr:hover {
+  background: color-mix(
+    in srgb,
+    var(--sx-accent) 7%,
+    transparent
+  );
+}
+
+
+.builder-landing .account-chip,
+.builder-landing .form-panel,
+.builder-landing .feature-card,
+.builder-landing .build-grid .build-card,
+.builder-page .account-chip,
+.builder-page .create-panel,
+.builder-page .feature-panel,
+.builder-page .recent-card {
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+
+.builder-landing .account-chip:hover,
+.builder-landing .build-grid .build-card:hover,
+.builder-page .account-chip:hover,
+.builder-page .recent-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--sx-accent);
+  box-shadow: var(--sx-hover-shadow);
+}
+
+.builder-landing .form-panel:hover,
+.builder-page .create-panel:hover {
+  border-color: var(--sx-accent);
+  box-shadow: 0 10px 28px var(--sx-hover-glow);
+}
+
+.builder-landing .feature-card:hover,
+.builder-page .feature-panel:hover {
+  border-color: #72cbcf;
+  box-shadow: 0 14px 34px rgba(28, 88, 122, 0.22);
+}
+
+.builder-landing .feature-card a,
+.builder-landing .recent-top a,
+.builder-page .feature-panel a,
+.builder-page .recent-heading a {
+  transition:
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+.builder-landing .feature-card a:hover,
+.builder-landing .recent-top a:hover,
+.builder-page .feature-panel a:hover,
+.builder-page .recent-heading a:hover {
+  color: var(--sx-accent);
+  transform: translateX(4px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.builder-landing .build-grid .build-card h3,
+.builder-page .recent-card h3 {
+  transition: color 220ms ease;
+}
+
+.builder-landing .build-grid .build-card:hover h3,
+.builder-page .recent-card:hover h3 {
+  color: var(--sx-accent);
+}
+
+
+.config-page .back,
+.config-page .parts-menu nav a,
+.config-page .config-grid .option,
+.config-page .part-image img,
+.config-page .chosen-row,
+.config-page .chosen-row button {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+}
+
+.config-page .back:hover {
+  transform: translateX(-4px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.config-page .parts-menu nav a:hover {
+  background: var(--sx-surface-2);
+  border-color: var(--sx-accent);
+  color: var(--sx-accent);
+  transform: translateX(3px);
+}
+
+.config-page .parts-menu nav a:hover .number {
+  background: var(--sx-accent);
+  color: var(--sx-accent-text);
+}
+
+.config-page .config-grid .option:hover {
+  transform: translateY(-3px);
+  border-color: var(--sx-accent);
+  box-shadow: 0 10px 25px var(--sx-hover-glow);
+}
+
+.config-page .config-grid .option:hover .part-image img {
+  transform: scale(1.06);
+}
+
+.config-page .config-grid .option.blocked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.config-page .chosen-row:hover {
+  background: var(--sx-surface-2);
+}
+
+.config-page .chosen-row button:hover {
+  background: #9d314622;
+  border-color: #d77b92;
+  color: #d77b92;
+  transform: scale(1.09);
+}
+
+
+.community-page .tabs button,
+.community-page .build-grid .build-card,
+.community-page .build-grid .photo img,
+.community-page .modal-head button,
+.community-page .card-image img,
+.community-page .close-button {
+  transition:
+    transform 260ms ease,
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.community-page .tabs button:hover {
+  color: var(--sx-accent);
+  background: var(--sx-surface);
+}
+
+.community-page .build-grid .build-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--sx-accent);
+  box-shadow: var(--sx-hover-shadow);
+}
+
+.community-page .build-grid .build-card:hover .photo img,
+.community-page .build-grid .build-card:hover .card-image img {
+  transform: scale(1.055);
+}
+
+.community-page .build-grid .build-card .card-body h3 {
+  transition: color 220ms ease;
+}
+
+.community-page .build-grid .build-card:hover .card-body h3 {
+  color: var(--sx-accent);
+}
+
+.community-page .modal-head button:hover,
+.community-page .close-button:hover {
+  color: var(--sx-accent);
+  border-color: var(--sx-accent);
+  transform: rotate(90deg);
+}
+
+.account-page .showcase-logo,
+.account-page .brand-logo,
+.account-page .auth-tabs button,
+.account-page .account-tabs button,
+.account-page .profile,
+.account-page .profile-card,
+.account-page .switcher button,
+.account-page .switch-message button,
+.account-page .logout,
+.account-page .logout-button {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.account-page .showcase-logo:hover,
+.account-page .brand-logo:hover {
+  transform: translateY(-3px);
+}
+
+.account-page .auth-tabs button:hover,
+.account-page .account-tabs button:hover {
+  background: var(--sx-surface);
+  color: var(--sx-accent);
+}
+
+.account-page .profile:hover,
+.account-page .profile-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sx-accent);
+  box-shadow: 0 9px 22px var(--sx-hover-glow);
+}
+
+.account-page .switcher button:hover,
+.account-page .switch-message button:hover,
+.account-page .logout:hover,
+.account-page .logout-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.account-page .logout:hover,
+.account-page .logout-button:hover {
+  color: #ed9aad;
+}
+
+
+.site-footer .logo,
+.site-footer .footer-logo,
+.site-footer .faqs summary,
+.site-footer .faq-item summary,
+.site-footer .faqs summary span,
+.site-footer .faq-symbol,
+.site-footer .footer-grid a,
+.site-footer .footer-column a,
+.site-footer .footer-categories a,
+.site-footer .hardware-links a {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.site-footer .logo:hover,
+.site-footer .footer-logo:hover {
+  transform: translateY(-2px);
+}
+
+.site-footer .faqs summary:hover,
+.site-footer .faq-item summary:hover {
+  color: var(--sx-accent);
+  background: var(--sx-surface);
+}
+
+.site-footer .faqs details[open] summary span,
+.site-footer .faq-item[open] .faq-symbol {
+  transform: rotate(45deg);
+}
+
+.site-footer .footer-grid a:hover,
+.site-footer .footer-column a:hover {
+  color: var(--sx-accent);
+  transform: translateX(4px);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-footer .footer-categories a:hover,
+.site-footer .hardware-links a:hover {
+  transform: translateY(-3px);
+  border-color: var(--sx-accent);
+  background: var(--sx-surface-2);
+  color: var(--sx-accent);
+  box-shadow: 0 6px 16px var(--sx-hover-glow);
+}
+
+/* =========================================
+   SHARED SECONDARY CONTROLS
+========================================= */
+
+.recent-card,
+.step-card,
+.choice-card,
+.edit-link,
+.builder-menu-links a,
+.remove-button,
+.close-button,
+.under-link,
+.small-link {
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.recent-card:hover,
+.step-card:hover,
+.choice-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sx-accent);
+  box-shadow: var(--sx-hover-shadow);
+}
+
+.edit-link:hover,
+.builder-menu-links a:hover {
+  background: var(--sx-surface-2);
+  color: var(--sx-accent);
+}
+
+.remove-button:hover,
+.close-button:hover {
+  color: #d77b92;
+}
+
+.under-link:hover,
+.small-link:hover {
+  color: var(--sx-accent);
+}
+
+/* =========================================
+   TOUCH / ACCESSIBILITY
+========================================= */
+
+@media (hover: none) {
+  .catalog-page .grid .product:hover,
+  .catalog-page .product-grid .product-cell:hover,
+  .community-page .build-grid .build-card:hover,
+  .builder-landing .build-grid .build-card:hover,
+  .config-page .config-grid .option:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  :where(
+    a,
+    button,
+    .sx-card,
+    .product,
+    .product-cell,
+    .option,
+    img
+  ):hover {
+    transform: none !important;
+  }
+}
+
+
+/* 1. ANIMATION KEYFRAMES */
+
+@keyframes sx-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sx-fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sx-slide-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sx-slide-right {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sx-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sx-soft-reveal {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   2. NAVBAR
+   Enters from the top when website opens
+========================================== */
+
+.site-header .nav-container,
+.header .nav-inner {
+  animation:
+    sx-fade-down 650ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+/* Dropdown menu floats into place */
+
+.site-header .menu-panel,
+.header .menu {
+  animation:
+    sx-scale-in 260ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+/* ==========================================
+   3. HOME PAGE
+   Hero image left, content right
+========================================== */
+
+.home .hero-visual,
+.home .hero-photo {
+  animation:
+    sx-slide-left 850ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    100ms backwards !important;
+}
+
+.home .hero-content,
+.home .hero-copy {
+  animation:
+    sx-slide-right 850ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    180ms backwards !important;
+}
+
+.home .hero-badge,
+.home .eyebrow {
+  animation:
+    sx-fade-up 650ms ease-out
+    220ms backwards;
+}
+
+.home .hero-content h1,
+.home .hero-copy h1 {
+  animation:
+    sx-fade-up 780ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    300ms backwards;
+}
+
+.home .hero-description {
+  animation:
+    sx-fade-up 760ms ease-out
+    390ms backwards;
+}
+
+.home .hero-actions {
+  animation:
+    sx-fade-up 760ms ease-out
+    480ms backwards;
+}
+
+.home .hero-signature {
+  animation:
+    sx-fade-up 750ms ease-out
+    580ms backwards;
+}
+
+/* Home sections */
+
+.home .section-heading,
+.home .quick-section h2,
+.home .features-section .section-heading {
+  animation:
+    sx-fade-up 780ms ease-out
+    100ms backwards;
+}
+
+.home .feature-card,
+.home .quick-card,
+.home .cards .card,
+.home .step-card {
+  animation:
+    sx-fade-up 700ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+.home .cta-panel {
+  animation:
+    sx-scale-in 850ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+/* ==========================================
+   4. EXPLORE COMPONENTS
+========================================== */
+
+.catalog-page .hero-inner,
+.catalog-page .hero-content {
+  animation:
+    sx-fade-up 800ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    80ms backwards;
+}
+
+.catalog-page .section-heading,
+.catalog-page .catalog-heading {
+  animation:
+    sx-fade-up 680ms ease-out
+    100ms backwards;
+}
+
+.catalog-page .category-tabs,
+.catalog-page .tabs {
+  animation:
+    sx-fade-up 650ms ease-out
+    170ms backwards;
+}
+
+.catalog-page .toolbar,
+.catalog-page .results-count,
+.catalog-page .compare-hint {
+  animation:
+    sx-fade-up 650ms ease-out
+    220ms backwards;
+}
+
+/* Each product card floats up */
+
+.catalog-page .product-grid .product-cell,
+.catalog-page .grid .product {
+  animation:
+    sx-fade-up 750ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+/* ==========================================
+   5. BUILD MY PC
+========================================== */
+
+.builder-page .hero-copy,
+.builder-landing .hero-copy {
+  animation:
+    sx-slide-left 800ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    100ms backwards;
+}
+
+.builder-page .hero-visual,
+.builder-landing .hero-photo {
+  animation:
+    sx-slide-right 850ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    180ms backwards;
+}
+
+.builder-page .welcome,
+.builder-landing .welcome {
+  animation:
+    sx-fade-up 700ms ease-out
+    120ms backwards;
+}
+
+.builder-page .create-panel,
+.builder-landing .form-panel {
+  animation:
+    sx-slide-left 780ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    170ms backwards;
+}
+
+.builder-page .feature-panel,
+.builder-landing .feature-card {
+  animation:
+    sx-slide-right 780ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    250ms backwards;
+}
+
+.builder-page .recent-card,
+.builder-landing .build-card {
+  animation:
+    sx-fade-up 700ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+/* ==========================================
+   6. PC BUILD CONFIGURATOR
+========================================== */
+
+.config-page .page-heading,
+.config-page .config-header,
+.config-page .header-content {
+  animation:
+    sx-fade-up 720ms ease-out
+    backwards;
+}
+
+.config-page .parts-menu,
+.config-page .sidebar {
+  animation:
+    sx-slide-left 750ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    100ms backwards;
+}
+
+.config-page .config-grid,
+.config-page .parts-grid,
+.config-page .main-content {
+  animation:
+    sx-fade-up 750ms ease-out
+    170ms backwards;
+}
+
+.config-page .option,
+.config-page .chosen-row {
+  animation:
+    sx-fade-up 620ms ease-out
+    backwards;
+}
+
+/* ==========================================
+   7. COMMUNITY BUILDS
+========================================== */
+
+.community-page .hero-copy {
+  animation:
+    sx-slide-left 820ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    100ms backwards;
+}
+
+.community-page .hero-photo,
+.community-page .hero-image {
+  animation:
+    sx-slide-right 850ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    160ms backwards;
+}
+
+.community-page .section-heading {
+  animation:
+    sx-fade-up 750ms ease-out
+    120ms backwards;
+}
+
+.community-page .toolbar {
+  animation:
+    sx-fade-up 650ms ease-out
+    190ms backwards;
+}
+
+.community-page .build-grid .build-card {
+  animation:
+    sx-fade-up 760ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+.community-page .bottom-cta {
+  animation:
+    sx-scale-in 780ms ease-out
+    backwards;
+}
+
+/* ==========================================
+   8. MY ACCOUNT
+========================================== */
+
+.account-page .brand-side,
+.account-page .showcase {
+  animation:
+    sx-slide-left 820ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    80ms backwards;
+}
+
+.account-page .account-side,
+.account-page .auth-side {
+  animation:
+    sx-slide-right 820ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    130ms backwards;
+}
+
+.account-page .form-container h2,
+.account-page .subtitle {
+  animation:
+    sx-fade-up 700ms ease-out
+    230ms backwards;
+}
+
+.account-page .account-tabs,
+.account-page .auth-tabs {
+  animation:
+    sx-fade-up 650ms ease-out
+    280ms backwards;
+}
+
+.account-page .account-form label {
+  animation:
+    sx-fade-up 620ms ease-out
+    backwards;
+}
+
+.account-page .profile-card,
+.account-page .profile {
+  animation:
+    sx-scale-in 720ms ease-out
+    240ms backwards;
+}
+
+/* ==========================================
+   9. FOOTER & FAQ
+========================================== */
+
+.site-footer .faq-heading {
+  animation:
+    sx-fade-up 750ms ease-out
+    backwards;
+}
+
+.site-footer .faq-item,
+.site-footer .faqs details {
+  animation:
+    sx-fade-up 620ms ease-out
+    backwards;
+}
+
+.site-footer .brand-section,
+.site-footer .footer-closing {
+  animation:
+    sx-fade-up 800ms ease-out
+    backwards;
+}
+
+.site-footer .footer-column {
+  animation:
+    sx-fade-up 680ms ease-out
+    backwards;
+}
+
+/* ==========================================
+   10. STAGGERED ANIMATION
+   Cards appear one after another
+========================================== */
+
+/* Product cards */
+
+.catalog-page .product-cell:nth-child(6n + 1),
+.catalog-page .product:nth-child(6n + 1) {
+  animation-delay: 90ms;
+}
+
+.catalog-page .product-cell:nth-child(6n + 2),
+.catalog-page .product:nth-child(6n + 2) {
+  animation-delay: 170ms;
+}
+
+.catalog-page .product-cell:nth-child(6n + 3),
+.catalog-page .product:nth-child(6n + 3) {
+  animation-delay: 250ms;
+}
+
+.catalog-page .product-cell:nth-child(6n + 4),
+.catalog-page .product:nth-child(6n + 4) {
+  animation-delay: 330ms;
+}
+
+.catalog-page .product-cell:nth-child(6n + 5),
+.catalog-page .product:nth-child(6n + 5) {
+  animation-delay: 410ms;
+}
+
+.catalog-page .product-cell:nth-child(6n + 6),
+.catalog-page .product:nth-child(6n + 6) {
+  animation-delay: 490ms;
+}
+
+/* Home feature cards */
+
+.home .feature-card:nth-child(4n + 1),
+.home .quick-card:nth-child(4n + 1) {
+  animation-delay: 100ms;
+}
+
+.home .feature-card:nth-child(4n + 2),
+.home .quick-card:nth-child(4n + 2) {
+  animation-delay: 180ms;
+}
+
+.home .feature-card:nth-child(4n + 3),
+.home .quick-card:nth-child(4n + 3) {
+  animation-delay: 260ms;
+}
+
+.home .feature-card:nth-child(4n + 4),
+.home .quick-card:nth-child(4n + 4) {
+  animation-delay: 340ms;
+}
+
+/* Community build cards */
+
+.community-page .build-card:nth-child(6n + 1) {
+  animation-delay: 90ms;
+}
+
+.community-page .build-card:nth-child(6n + 2) {
+  animation-delay: 170ms;
+}
+
+.community-page .build-card:nth-child(6n + 3) {
+  animation-delay: 250ms;
+}
+
+.community-page .build-card:nth-child(6n + 4) {
+  animation-delay: 330ms;
+}
+
+.community-page .build-card:nth-child(6n + 5) {
+  animation-delay: 410ms;
+}
+
+.community-page .build-card:nth-child(6n + 6) {
+  animation-delay: 490ms;
+}
+
+/* Recent builds */
+
+.builder-page .recent-card:nth-child(3n + 1) {
+  animation-delay: 100ms;
+}
+
+.builder-page .recent-card:nth-child(3n + 2) {
+  animation-delay: 190ms;
+}
+
+.builder-page .recent-card:nth-child(3n + 3) {
+  animation-delay: 280ms;
+}
+
+/* Form inputs */
+
+.account-page .account-form label:nth-child(1) {
+  animation-delay: 300ms;
+}
+
+.account-page .account-form label:nth-child(2) {
+  animation-delay: 360ms;
+}
+
+.account-page .account-form label:nth-child(3) {
+  animation-delay: 420ms;
+}
+
+.account-page .account-form label:nth-child(4) {
+  animation-delay: 480ms;
+}
+
+.account-page .account-form label:nth-child(5) {
+  animation-delay: 540ms;
+}
+
+
+.catalog-page .product-cell:hover,
+.catalog-page .grid .product:hover,
+.community-page .build-card:hover,
+.builder-page .recent-card:hover,
+.home .feature-card:hover,
+.home .quick-card:hover {
+  transform: translateY(-7px);
+}
+
+/* ==========================================
+   11. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav-container,
+  .header .nav-inner,
+  .site-header .menu-panel,
+  .header .menu,
+
+  .home .hero-visual,
+  .home .hero-photo,
+  .home .hero-content,
+  .home .hero-copy,
+  .home .hero-badge,
+  .home .hero-content h1,
+  .home .hero-description,
+  .home .hero-actions,
+  .home .hero-signature,
+  .home .section-heading,
+  .home .feature-card,
+  .home .quick-card,
+  .home .cta-panel,
+
+  .catalog-page .hero-inner,
+  .catalog-page .section-heading,
+  .catalog-page .category-tabs,
+  .catalog-page .tabs,
+  .catalog-page .toolbar,
+  .catalog-page .product-cell,
+  .catalog-page .grid .product,
+
+  .builder-page .hero-copy,
+  .builder-page .hero-visual,
+  .builder-page .welcome,
+  .builder-page .create-panel,
+  .builder-page .feature-panel,
+  .builder-page .recent-card,
+
+  .community-page .hero-copy,
+  .community-page .hero-photo,
+  .community-page .section-heading,
+  .community-page .toolbar,
+  .community-page .build-card,
+
+  .account-page .brand-side,
+  .account-page .account-side,
+  .account-page .form-container h2,
+  .account-page .account-tabs,
+  .account-page .account-form label,
+  .account-page .profile-card,
+
+  .site-footer .faq-heading,
+  .site-footer .faq-item,
+  .site-footer .brand-section {
+    animation: none !important;
+  }
+}
